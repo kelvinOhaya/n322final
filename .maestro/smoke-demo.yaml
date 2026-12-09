@@ -1,0 +1,75 @@
+appId: ${APP_ID}
+---
+- launchApp
+- assertVisible: "Find your people."
+- assertVisible: "Clubs"
+- scrollUntilVisible:
+    element:
+      id: "discover-event-small-games-big-ideas"
+    direction: DOWN
+- tapOn:
+    id: "discover-event-small-games-big-ideas"
+- assertVisible: "18/30 spots left"
+- tapOn:
+    id: "event-rsvp-toggle"
+- assertVisible: "19/30 spots left"
+- tapOn:
+    id: "event-rsvp-toggle"
+- assertVisible: "RSVP'd"
+- tapOn: "Back to Discover"
+- tapOn: "Clubs tab"
+- tapOn:
+    id: "club-create-event"
+- assertVisible: "Create an event"
+- tapOn:
+    id: "create-event-title"
+- inputText: "Maestro Demo Meetup"
+- hideKeyboard
+- tapOn:
+    id: "create-event-date"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "Select"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Done"
+- tapOn:
+    id: "create-event-time"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "Select"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Done"
+- scrollUntilVisible:
+    element:
+      id: "create-event-location"
+    direction: DOWN
+- tapOn:
+    id: "create-event-location"
+- inputText: "Foundry, Room 12"
+- hideKeyboard
+- tapOn:
+    id: "create-event-submit"
+- assertVisible: "Maestro Demo Meetup"
+- tapOn: "Open event Maestro Demo Meetup"
+- tapOn:
+    id: "event-rsvp-toggle"
+- assertVisible: "RSVP'd"
+- tapOn: "Back to Discover"
+- tapOn: "My Schedule tab"
+- tapOn:
+    id: "schedule-upcoming-tab"
+- tapOn:
+    id: "schedule-past-tab"
+- assertVisible: "Maestro Demo Meetup"
+- tapOn:
+    id: "schedule-upcoming-tab"

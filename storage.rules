@@ -1,0 +1,44 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function accountUser() {
+      return signedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    function isOrganizer(clubId) {
+      let memberPath = /databases/(default)/documents/clubs/$(clubId)/members/$(request.auth.uid);
+      return accountUser()
+        && firestore.exists(memberPath)
+        && firestore.get(memberPath).data.role == 'organizer'
+        && firestore.get(memberPath).data.status == 'active';
+    }
+
+    function validImage() {
+      return request.resource != null
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    match /users/{userId}/{filePath=**} {
+      allow read: if signedIn();
+      allow write: if accountUser() && request.auth.uid == userId && validImage();
+    }
+
+    match /clubs/{clubId}/{filePath=**} {
+      allow read: if signedIn();
+      allow write: if isOrganizer(clubId) && validImage();
+    }
+
+    match /events/{eventId}/{filePath=**} {
+      allow read: if signedIn();
+      allow write: if accountUser()
+        && firestore.exists(/databases/(default)/documents/events/$(eventId))
+        && isOrganizer(firestore.get(/databases/(default)/documents/events/$(eventId)).data.hostClubId)
+        && validImage();
+    }
+  }
+}

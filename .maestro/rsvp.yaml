@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+---
+- launchApp
+- assertVisible: "Find your people."
+- scrollUntilVisible:
+    element:
+      id: "discover-event-small-games-big-ideas"
+    direction: DOWN
+- tapOn:
+    id: "discover-event-small-games-big-ideas"
+- assertVisible: "18/30 spots left"
+- assertVisible: "RSVP'd"
+# The seeded event starts RSVP'd; toggle off and back on to exercise both transitions.
+- tapOn:
+    id: "event-rsvp-toggle"
+- assertVisible: "19/30 spots left"
+- assertVisible: "RSVP"
+- tapOn:
+    id: "event-rsvp-toggle"
+- assertVisible: "18/30 spots left"
+- assertVisible: "RSVP'd"

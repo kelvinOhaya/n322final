@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Find your people."
+- assertVisible: "Clubs"
+- assertVisible: "Indie Game Dev Club"
+- tapOn:
+    id: "discover-search"
+- inputText: "Sunset Run Crew"
+- assertVisible: "Sunset Run Crew"
+- assertNotVisible: "Indie Game Dev Club"
+- eraseText: 15
+- hideKeyboard
+- tapOn:
+    id: "discover-category-arts"
+- assertVisible: "35mm Film Society"
+- tapOn:
+    id: "discover-category-all"
+- scrollUntilVisible:
+    element:
+      id: "discover-event-small-games-big-ideas"
+    direction: DOWN
+- tapOn:
+    id: "discover-event-small-games-big-ideas"
+- assertVisible: "Small games. Big ideas."

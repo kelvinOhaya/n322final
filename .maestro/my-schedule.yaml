@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+---
+- launchApp
+- tapOn: "My Schedule tab"
+- assertVisible: "Upcoming"
+- assertVisible: "Nothing on your calendar yet"
+- tapOn:
+    id: "schedule-past-tab"
+- assertVisible: "Past"
+- assertVisible: "Small games. Big ideas."
+- tapOn:
+    id: "schedule-upcoming-tab"
+- assertVisible: "Nothing on your calendar yet"
